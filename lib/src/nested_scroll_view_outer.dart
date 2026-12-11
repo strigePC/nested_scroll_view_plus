@@ -464,11 +464,9 @@ class RenderSliverOverlapAbsorberOuter
     final childLayoutGeometry = child!.geometry!;
     final maxExtent = childLayoutGeometry.scrollExtent;
     final minExtent = childLayoutGeometry.maxScrollObstructionExtent;
-    final currentExtent = childLayoutGeometry.paintExtent;
-    final atBottom =
-        (currentExtent - minExtent).abs() < precisionErrorTolerance;
-    final scrollExtend =
-        atBottom ? maxExtent - minExtent : childLayoutGeometry.scrollExtent;
+    // Only the part above the pinned extent scrolls away, so the outer view
+    // stops where the header collapses.
+    final scrollExtend = maxExtent - minExtent;
     final layoutExtent = childLayoutGeometry.layoutExtent;
     geometry = childLayoutGeometry.copyWith(
       scrollExtent: scrollExtend,
